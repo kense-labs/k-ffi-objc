@@ -1,0 +1,8 @@
+{
+  "scope": "Objective-C 消息派发模型，支持 nil 接收者安全返回零值，对非 nil 对象查找类方法表并拦截未识别选择器。",
+  "domain": "接收者 ID 0/1/2、选择器 0..4 共 30 组消息派发校验。",
+  "mutant": [
+    "    if receiver_id == 0 {",
+    "    if receiver_id < 0 {"
+  ]
+}

@@ -1,0 +1,10 @@
+namespace core;
+
+import std;
+
+fn lookup_imp(sels: const i64[:], imps: const i64[:], count: i64, sel: i64) -> i64 {
+    for i in 0..count {
+        if sels[i] == sel { return imps[i]; }
+    }
+    return -1;
+}
