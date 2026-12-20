@@ -1,7 +1,7 @@
 namespace ffi_objc;
 
 import std;
-import .internal.core;
+import .internal.ffi_objc_core;
 
 struct ObjcClass {
     count: i64    = 2,
@@ -29,7 +29,7 @@ fn send_message(cls: const ObjcClass&, receiver_id: i64, selector: i64) -> MsgRe
     if receiver_id == 0 {
         return MsgResult { ok: true, rc: 0, ret_val: 0, was_nil: true };
     }
-    let imp = core::lookup_imp(cls.sels[..], cls.imps[..], cls.count, selector);
+    let imp = ffi_objc_core::lookup_imp(cls.sels[..], cls.imps[..], cls.count, selector);
     if imp < 0 {
         return MsgResult { ok: false, rc: 2, .. };
     }

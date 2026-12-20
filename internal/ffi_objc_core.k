@@ -1,4 +1,4 @@
-namespace core;
+namespace ffi_objc_core;
 
 import std;
 
