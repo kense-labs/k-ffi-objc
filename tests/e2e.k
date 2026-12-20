@@ -11,5 +11,7 @@ fn main() {
     let miss = ffi_objc::send_message(cls, 1, 99);
     assert(!miss.ok && miss.rc == 2);
     assert(ffi_objc::objc_diagnostic(miss.rc) == "unrecognized selector sent to instance");
+    let e1 = ffi_objc::send_message(cls, 1, 0);
+    assert(!e1.ok && e1.rc == 1);
     print("E2E OK");
 }
