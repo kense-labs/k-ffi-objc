@@ -16,13 +16,13 @@ struct MsgResult {
     was_nil: bool = false,
 }
 
-fn objc_diagnostic(rc: i64) -> const u8[:] {
+inline fn objc_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; }
     if rc == 1 { return "invalid selector id"; }
     return "unrecognized selector sent to instance";
 }
 
-fn send_message(cls: const ObjcClass&, receiver_id: i64, selector: i64) -> MsgResult {
+inline fn send_message(cls: const ObjcClass&, receiver_id: i64, selector: i64) -> MsgResult {
     if selector <= 0 {
         return MsgResult { ok: false, rc: 1, .. };
     }
